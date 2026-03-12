@@ -1,0 +1,106 @@
+{
+  "projectType": "data-platform",
+  "projectName": "Tracing Insights F1 Data",
+  "projectDescription": "Public repository of 2026 Formula 1 telemetry data with comprehensive session-by-session racing metrics.",
+  "theme": "sequoia",
+  "primaryColor": "#0cd610",
+  "lightColor": "#11681e",
+  "darkColor": "#129813",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get Started",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Understanding the Data",
+            "pages": [
+              "data-structure",
+              "data-sources"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Data Reference",
+        "groups": [
+          {
+            "group": "Core Data Types",
+            "pages": [
+              "reference/telemetry",
+              "reference/lap-times",
+              "reference/weather",
+              "reference/race-control",
+              "reference/corners",
+              "reference/drivers"
+            ]
+          },
+          {
+            "group": "Field Specifications",
+            "pages": [
+              "reference/telemetry-fields",
+              "reference/lap-time-fields",
+              "reference/track-status"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Usage Guides",
+        "groups": [
+          {
+            "group": "Accessing Data",
+            "pages": [
+              "guides/accessing-data",
+              "guides/file-structure",
+              "guides/data-formats"
+            ]
+          },
+          {
+            "group": "Analysis",
+            "pages": [
+              "guides/analyzing-telemetry",
+              "guides/lap-time-analysis",
+              "guides/python-examples"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Resources",
+        "groups": [
+          {
+            "group": "Support",
+            "pages": [
+              "faq",
+              "contributing",
+              "changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Detailed telemetry data with speed, throttle, brake, DRS, and acceleration metrics",
+    "Comprehensive lap timing with sector splits and tire information",
+    "Weather conditions and track status for every session",
+    "Race control messages and track status updates",
+    "Circuit corner data with coordinates and angles",
+    "Pre-season testing and full race weekend data"
+  ],
+  "publicApiSurface": [
+    "Telemetry JSON files per driver lap (time, speed, rpm, gear, throttle, brake, DRS, distance, acceleration, position)",
+    "Lap times JSON per driver (lap times, sector times, speed traps, tire compounds, pit stops, track status)",
+    "Weather JSON per session (air/track temperature, humidity, pressure, rainfall, wind)",
+    "Race control messages JSON (flags, DRS status, penalties, track incidents)",
+    "Circuit corners JSON (corner positions, angles, distances, rotation data)",
+    "Driver metadata JSON (driver codes, teams, car numbers, team colors)"
+  ]
+}
