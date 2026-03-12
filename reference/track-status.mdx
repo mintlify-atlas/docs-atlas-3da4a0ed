@@ -1,0 +1,152 @@
+---
+title: 'Track Status Reference'
+description: 'Complete reference for F1 track status codes including flags, safety car, and VSC conditions'
+icon: 'flag-checkered'
+---
+
+## Overview
+
+Track status codes indicate racing conditions and safety measures during a session. These codes appear in the `status` field of lap times data and help identify what conditions affected each lap.
+
+<Note>
+The `status` field in `laptimes.json` is a string containing all track status codes that occurred during that lap (e.g., "1" for normal racing, "216" for multiple statuses).
+</Note>
+
+---
+
+## Track Status Codes
+
+| Status Code | Status Name | Description | Typical When It Appears | Notes |
+|-------------|-------------|-------------|-------------------------|--------|
+| **1** | Track Clear | Indicates normal racing conditions with no restrictions. The circuit is considered safe for full-speed racing. | At the start of a session, after incidents are cleared, or when other track control statuses end. | Often used as a reset state after other flags or control measures. |
+| **2** | Yellow Flag | Warns drivers of a hazard on the track (accident, debris, stopped car, etc.). Drivers must slow down and overtaking is prohibited in affected sectors. | During incidents where marshals or recovery vehicles may be near the track. | Sector-level information may not always be specified in this status, meaning the exact affected sectors can be unknown in the data feed. |
+| **3** | Unknown / Unused | A status code listed in the system but rarely or never observed in real telemetry or timing data. | Not typically seen in real race data. | Likely reserved for a future state, legacy compatibility, or internal system use. In many datasets it appears unused. |
+| **4** | Safety Car | A physical safety car is deployed on track to control the pace while marshals clear hazards or debris. Drivers must follow the safety car at reduced speed and overtaking is restricted. | Major accidents, heavy debris, or dangerous track conditions requiring neutralization of the race. | Race control manages field order behind the safety car. Lapped cars may be allowed to overtake depending on regulations. |
+| **5** | Red Flag | The session or race is stopped due to unsafe conditions (serious accident, barrier damage, severe weather, etc.). Cars return to the pit lane or stop as directed. | Major incidents or conditions where continuing even behind a safety car is unsafe. | Timing may be paused depending on session type. Restart procedures vary by race regulations. |
+| **6** | Virtual Safety Car (VSC) Deployed | A neutralization procedure where drivers must follow a controlled speed delta instead of following a physical safety car. | Smaller incidents where marshals need time on track but a full safety car is unnecessary. | Drivers maintain a regulated pace via dashboard delta timing rather than forming a queue behind a safety car. |
+| **7** | Virtual Safety Car Ending | Signals that the Virtual Safety Car period is about to end and racing will resume shortly. | Immediately before the VSC period concludes. | Drivers see the "VSC ending" notification on steering wheels and broadcast graphics. Status '1' will follow to confirm the return to normal racing conditions. |
+
+---
+
+## Status Code Details
+
+<Accordion title="Status 1 - Track Clear">
+
+**Conditions:** Normal racing with no restrictions
+
+**Driver Rules:**
+- Full racing speed permitted
+- Overtaking allowed
+- No special caution required
+
+**Common Usage:** Default state at session start and after clearing incidents
+
+</Accordion>
+
+<Accordion title="Status 2 - Yellow Flag">
+
+**Conditions:** Hazard on track requiring caution
+
+**Driver Rules:**
+- Must slow down in affected sector(s)
+- No overtaking in yellow flag sectors
+- Must be prepared to stop if necessary
+
+**Important Note:** Sector-level detail may not always be available in the data feed, so the exact location of the yellow flag may be unknown from status code alone.
+
+</Accordion>
+
+<Accordion title="Status 3 - Unknown / Unused">
+
+**Status:** Reserved but not actively used
+
+**Observations:** Rarely or never appears in real race telemetry data
+
+**Likely Purpose:** Legacy compatibility or reserved for future implementation
+
+</Accordion>
+
+<Accordion title="Status 4 - Safety Car">
+
+**Conditions:** Physical safety car deployed on track
+
+**Driver Rules:**
+- Must reduce speed and follow safety car
+- No overtaking (except lapped cars when permitted by race control)
+- Must maintain position in queue
+
+**When Used:** Major incidents requiring on-track marshaling or debris clearance
+
+**Race Control:** Manages field order; may allow lapped cars to unlap themselves
+
+</Accordion>
+
+<Accordion title="Status 5 - Red Flag">
+
+**Conditions:** Session stopped due to unsafe conditions
+
+**Driver Rules:**
+- Return to pit lane immediately (or stop on track as directed)
+- No racing activity permitted
+- Await restart instructions
+
+**Common Causes:**
+- Serious accidents
+- Barrier damage
+- Severe weather
+- Track surface issues
+
+**Timing Impact:** Session timing may be paused; restart procedures vary by regulations
+
+</Accordion>
+
+<Accordion title="Status 6 - Virtual Safety Car (VSC) Deployed">
+
+**Conditions:** Controlled neutralization without physical safety car
+
+**Driver Rules:**
+- Must maintain speed delta shown on dashboard
+- No overtaking
+- Controlled pace via electronic timing system
+
+**When Used:** Incidents requiring marshal intervention but not severe enough for full safety car
+
+**Advantage:** More predictable timing for pit stops; less bunch-up than physical safety car
+
+</Accordion>
+
+<Accordion title="Status 7 - Virtual Safety Car Ending">
+
+**Conditions:** VSC period about to conclude
+
+**Driver Rules:**
+- Prepare to resume racing
+- Watch for green light/notification
+- Status '1' (Track Clear) will follow
+
+**Display:** Drivers see "VSC ending" message on steering wheel displays and broadcast graphics
+
+**Timing:** Brief transition period before full racing resumes
+
+</Accordion>
+
+---
+
+## Multiple Status Codes
+
+A single lap may experience multiple track statuses. In the data, these are concatenated as a string.
+
+**Example:**
+- `"1"` = Track clear throughout lap
+- `"216"` = Track clear (1), then yellow flag (2), then VSC deployed (6)
+
+<Warning>
+When analyzing lap times, always check the status field. Laps completed under yellow flags, safety car, or VSC conditions will be slower and should not be compared directly to laps under status '1' (track clear).
+</Warning>
+
+---
+
+## See Also
+
+- [Lap Time Fields](/reference/lap-time-fields) - Complete lap timing field reference
+- [Race Control Messages](/reference/race-control) - Detailed flag and incident messaging

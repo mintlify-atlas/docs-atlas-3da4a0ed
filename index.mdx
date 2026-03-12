@@ -1,97 +1,138 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Tracing Insights F1 Data"
+description: "2026 Formula 1 telemetry and session data — comprehensive, free, and open source"
 ---
 
-## Setting up
+<div style={{
+  background: 'linear-gradient(135deg, #0B2345 0%, #129813 100%)',
+  borderRadius: '8px',
+  padding: '48px 32px',
+  marginBottom: '32px',
+  textAlign: 'center'
+}}>
+  <h1 style={{
+    fontSize: '40px',
+    fontWeight: '700',
+    color: '#FFFFFF',
+    marginBottom: '16px',
+    fontFamily: 'Inter'
+  }}>
+    2026 F1 Telemetry Data
+  </h1>
+  <p style={{
+    fontSize: '20px',
+    color: '#c7c7c7',
+    marginBottom: '24px',
+    fontFamily: 'Inter'
+  }}>
+    Public repository of comprehensive Formula 1 telemetry data with session-by-session racing metrics
+  </p>
+  <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+    <a href="/quickstart" style={{
+      background: '#0cd610',
+      color: '#0B2345',
+      padding: '12px 24px',
+      borderRadius: '8px',
+      textDecoration: 'none',
+      fontWeight: '700',
+      fontSize: '16px',
+      fontFamily: 'Inter'
+    }}>
+      Get Started
+    </a>
+    <a href="https://github.com/TracingInsights/2026" style={{
+      background: 'transparent',
+      color: '#c7c7c7',
+      padding: '12px 24px',
+      borderRadius: '8px',
+      border: '1px solid rgba(255, 255, 255, 0.2)',
+      textDecoration: 'none',
+      fontWeight: '700',
+      fontSize: '16px',
+      fontFamily: 'Inter'
+    }}>
+      View on GitHub
+    </a>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+## What's Included
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+Access comprehensive F1 data for the 2026 season — updated 30 minutes after each session.
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Telemetry Data" icon="gauge-high" href="/reference/telemetry">
+    Speed, throttle, brake, DRS, RPM, gear, and 3-axis acceleration data sampled at 3.7 Hz
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Lap Times" icon="stopwatch" href="/reference/lap-times">
+    Complete lap timing with sector splits, speed traps, tire compounds, and pit stops
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Weather Conditions" icon="cloud-sun" href="/reference/weather">
+    Air temperature, track temperature, humidity, pressure, rainfall, and wind data
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Race Control" icon="flag-checkered" href="/reference/race-control">
+    Track status, flags, DRS zones, penalties, and incident messages from race officials
   </Card>
-</Columns>
+  <Card title="Circuit Data" icon="route" href="/reference/corners">
+    Corner positions, angles, distances, and track rotation data for visualization
+  </Card>
+  <Card title="Driver Metadata" icon="id-card" href="/reference/drivers">
+    Driver codes, team affiliations, car numbers, team colors, and headshots
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## Data Coverage
 
-Everything you need to create world-class documentation.
+All sessions from the 2026 F1 season, including:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **Pre-Season Testing** — Full testing data from all sessions
+- **Practice Sessions** — FP1, FP2, and FP3 for every Grand Prix
+- **Qualifying** — Sprint Qualifying and main Qualifying sessions
+- **Race Sessions** — Sprint and main Race data
 
-## Need inspiration?
+<Note>
+Data is updated approximately 30 minutes after each session concludes. Historical data is complete and verified.
+</Note>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## Quick Access
+
+<CardGroup cols={2}>
+  <Card title="Start Exploring" icon="rocket" href="/quickstart">
+    Learn how to access and download data in minutes
+  </Card>
+  <Card title="File Structure" icon="folder-tree" href="/guides/file-structure">
+    Understand how data is organized by event and session
+  </Card>
+  <Card title="Python Examples" icon="code" href="/guides/python-examples">
+    See real code examples for analyzing telemetry data
+  </Card>
+  <Card title="Field Reference" icon="book" href="/reference/telemetry-fields">
+    Complete reference for every data field and abbreviation
+  </Card>
+</CardGroup>
+
+## Free and Open Source
+
+This data is provided free for everyone. Use it for:
+
+- Data analysis and research
+- Visualization projects
+- Academic work
+- Personal applications
+- Machine learning models
+
+<Info>
+No API key required. Simply clone or download the repository to access all data files directly.
+</Info>
+
+## Data Sources
+
+TracingInsights aggregates data from multiple sources to provide the most comprehensive F1 dataset:
+
+- **[FastF1](https://github.com/theOehrly/Fast-F1)** — Core telemetry and timing data
+- **[MultiViewer](https://github.com/f1multiviewer)** — Real-time session data and circuit information
+- **[Ergast/Jolpica](https://github.com/jolpica/jolpica-f1)** — Official race results and historical data
+
+<Warning>
+TracingInsights is not affiliated with Formula 1, FIA, or any F1 team. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trademarks of Formula One Licensing B.V.
+</Warning>

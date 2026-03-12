@@ -1,0 +1,195 @@
+---
+title: 'Changelog'
+description: 'Updates and changes to the TracingInsights 2026 F1 data platform'
+icon: 'clock-rotate-left'
+---
+
+# Changelog
+
+Track the latest updates, improvements, and changes to the TracingInsights 2026 Formula 1 data platform.
+
+<Note>
+  Data is typically updated **30 minutes after each session** concludes. This page tracks major platform updates and data quality improvements.
+</Note>
+
+## 2026 Season Coverage
+
+The 2026 season marks a significant year for Formula 1 with new technical regulations. TracingInsights provides comprehensive data coverage for all sessions throughout the season.
+
+### Current Status
+
+- **Active Season**: 2026 Formula 1 World Championship
+- **Update Cadence**: 30 minutes post-session
+- **Coverage**: All practice sessions, qualifying, sprints, and races
+- **Data Types**: Telemetry, lap times, race results, and standings
+
+---
+
+## Recent Updates
+
+### Data Platform Improvements
+
+<AccordionGroup>
+  <Accordion title="Enhanced Telemetry Accuracy" icon="chart-line">
+    **Focus**: Improved data quality and consistency
+
+    - Enhanced telemetry sampling accuracy
+    - Better handling of session interruptions (red flags, safety cars)
+    - Improved DRS detection and tracking
+    - More accurate gear selection data
+    - Refined elevation data for all circuits
+
+    <Info>
+      These improvements apply to all 2026 season data going forward.
+    </Info>
+  </Accordion>
+
+  <Accordion title="Faster Update Times" icon="bolt">
+    **Target**: Reduced time from session end to data availability
+
+    - Optimized data processing pipeline
+    - Automated quality checks
+    - Faster upload to GitHub repository
+    - Reduced manual intervention requirements
+
+    **Current average**: Data available within 30 minutes of session completion
+  </Accordion>
+
+  <Accordion title="Expanded Data Coverage" icon="database">
+    **New for 2026**:
+
+    - Additional acceleration metrics (vertical G-forces)
+    - Enhanced pit stop data with stop duration accuracy
+    - Weather condition tracking (where available)
+    - Tire compound and age information
+    - Track status indicators (green, yellow, red flags)
+
+    <Note>
+      Some fields may not be available for all sessions depending on data feed availability.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Documentation Updates" icon="book">
+    **Improvements**:
+
+    - Comprehensive FAQ section
+    - Data format specifications
+    - Example usage scripts and notebooks
+    - Contributing guidelines
+    - Getting started guides
+
+    [View latest documentation](https://github.com/TracingInsights/2026)
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Season Progress
+
+### 2026 Race Calendar Coverage
+
+Data is added progressively as each race weekend concludes:
+
+- **Pre-Season Testing**: Complete
+- **Race 01 - Bahrain**: Data processing begins post-race
+- **Race 02 - Saudi Arabia**: Data processing begins post-race
+- **Race 03+**: Ongoing throughout the season
+
+<Info>
+  Check the [GitHub repository](https://github.com/TracingInsights/2026) for the latest race data availability.
+</Info>
+
+---
+
+## Data Quality Initiatives
+
+### Ongoing Improvements
+
+We continuously work to enhance data accuracy and reliability:
+
+<Card title="Community Reporting" icon="users">
+  Community members report errors and inconsistencies, helping us identify and fix issues quickly.
+  
+  [Report an issue](https://github.com/TracingInsights/2026/issues)
+</Card>
+
+<Card title="Automated Validation" icon="shield-check">
+  Automated checks validate data against expected ranges and patterns to catch errors before publication.
+</Card>
+
+<Card title="Cross-Reference Verification" icon="magnifying-glass">
+  Data is cross-referenced with multiple sources to ensure accuracy and completeness.
+</Card>
+
+<Card title="Historical Corrections" icon="clock-rotate-left">
+  When errors are identified in previously published data, we issue corrections and update the repository.
+</Card>
+
+---
+
+## Technical Infrastructure
+
+### Platform Architecture
+
+- **Data Sources**: Multiple telemetry and timing feeds
+- **Processing**: Automated pipelines using FastF1 and custom tools
+- **Storage**: GitHub repository for free, open access
+- **Format**: CSV, JSON, and Parquet files for flexibility
+
+### Credits
+
+The platform builds on excellent open-source projects:
+
+- [FastF1](https://github.com/theOehrly/Fast-F1) - F1 telemetry and timing data
+- [MultiViewer](https://github.com/f1multiviewer) - F1 streaming data
+- [Ergast/Jolpica](https://github.com/jolpica/jolpica-f1) - Historical F1 data
+
+---
+
+## Future Plans
+
+### Upcoming Improvements
+
+We're working on:
+
+- **Real-time session monitoring**: Live data updates during sessions
+- **Enhanced pit stop analytics**: Detailed stop procedure timing
+- **Strategy analysis data**: Tire strategy and fuel load estimates
+- **Qualifying progression**: Detailed Q1/Q2/Q3 elimination tracking
+- **Historical comparison tools**: Compare 2026 data with previous seasons
+
+<Note>
+  Timeline for these features depends on data availability and community feedback. [Share your priorities](https://github.com/TracingInsights/2026/issues) on GitHub.
+</Note>
+
+---
+
+## Stay Updated
+
+To stay informed about the latest changes:
+
+- **Watch the repository**: Get notifications for new releases on [GitHub](https://github.com/TracingInsights/2026)
+- **Check commit history**: Review detailed changes in the [commit log](https://github.com/TracingInsights/2026/commits/main)
+- **Follow announcements**: Major updates posted to the repository README
+- **Join the community**: Engage with other users in GitHub Discussions
+
+---
+
+## Support the Project
+
+Help us maintain and improve the platform:
+
+- [Sponsor on GitHub](https://github.com/sponsors/TracingInsights)
+- [Star the repository](https://github.com/TracingInsights/2026)
+- [Report issues](https://github.com/TracingInsights/2026/issues)
+- [Share your projects](https://tracinginsights.com/contact/)
+
+<Info>
+  This data is provided free of charge. TracingInsights is not affiliated with Formula 1, FIA, or any F1 team.
+</Info>
+
+---
+
+## License
+
+All data is provided under the [Apache-2.0 license](https://github.com/TracingInsights/2026/blob/main/LICENSE.md), allowing free use for personal and commercial projects.
